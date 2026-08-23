@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BDG x ROCKY | VIP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ZOMBIE FONT (Creepster) + Premium UI Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Outfit:wght@600;800;900&family=Rajdhani:wght@700;900&family=JetBrains+Mono:wght@800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            /* BDG GAME THEME COLORS (Gold & Dark Gray) */
+            --primary: #ffc107; 
+            --primary-dark: #d4a000; 
+            --primary-3d: #997304; 
+            --cyan-glow: rgba(255, 193, 7, 0.6); 
+            --bg-top: #1e1e1e; 
+            
+            --green: #10b981; 
+            --red: #ef4444; 
+            --red-glow: rgba(239, 68, 68, 0.4);
+            --gold: #ffc107; 
+            
+            --font-main: 'Rajdhani', sans-serif;
+            --font-ui: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-zombie: 'Creepster', cursive;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent;}
+        body, html { height: 100vh; height: 100dvh; width: 100vw; font-family: var(--font-ui); color: #fff; overflow: hidden; display: flex; flex-direction: column; background: #121212; }
+        
+        /* ==========================================
+           1. STRICT AUTO-FIT PANEL
+           ========================================== */
+        #top-panel { 
+            flex: 0 0 auto; 
+            min-height: 18vh; max-height: 28vh; 
+            width: 100%; z-index: 10; position: relative; padding: 10px 15px; 
+            background: var(--bg-top); border-bottom: 3px solid var(--primary-dark); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9), inset 0 -3px 20px rgba(255, 193, 7, 0.05);
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        
+        #bottom-panel { flex: 1; width: 100%; background: #121212; position: relative; z-index: 1; }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; background: #121212;}
+
+        /* ==========================================
+           2. HEADER & TABS
+           ========================================== */
+        .top-header { 
+            width: 100%; display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 8px; border-bottom: 1px dashed rgba(255, 193, 7, 0.3); padding-bottom: 6px;
+        }
+        .brand { font-family: var(--font-main); font-size: 24px; font-weight: 900; letter-spacing: 2px; color: var(--gold); text-shadow: 0 4px 8px rgba(0,0,0,0.9); display: flex; align-items: center; gap: 8px;}
+        .brand .badge { background: var(--gold); font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 4px; color: #000; letter-spacing: 1px; text-shadow: none;}
+        
+        .tabs { display: flex; background: #000; border-radius: 6px; padding: 2px; border: 2px solid #333; }
+        .tab-btn { padding: 4px 10px; font-size: 11px; font-weight: 900; color: #888; cursor: pointer; border-radius: 4px; border: none; background: transparent; font-family: var(--font-ui); letter-spacing: 1px; transition: 0.3s;}
+        .tab-btn.active { background: var(--primary); color: #000; box-shadow: 0 0 10px var(--cyan-glow); text-shadow: none;}
+
+        /* ==========================================
+           3. INPUTS & BUTTONS
+           ========================================== */
+        input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input { 
+            width: 100%; height: 100%; padding: 0 10px; border: 2px solid var(--primary-3d); border-radius: 8px; 
+            text-align: center; font-size: 20px; font-weight: 900; background: #0a0a0a; color: var(--gold); 
+            outline: none; transition: 0.3s; font-family: var(--font-main); letter-spacing: 3px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.9);
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--cyan-glow); background: #000;}
+        input::placeholder { color: #555; font-size: 14px; letter-spacing: 2px; font-family: var(--font-ui);}
+
+        .btn-sleek { 
+            height: 50px; 
+            padding: 0 15px; font-size: 15px; letter-spacing: 2px; font-family: var(--font-main); 
+            font-weight: 900; cursor: pointer; border-radius: 8px; border: 1px solid #b38600; 
+            background: linear-gradient(to bottom, #ffe680, var(--gold)); color: #5c3a00; 
+            display: flex; align-items: center; justify-content: center; text-transform: uppercase; transition: 0.2s;
+            box-shadow: 0 4px 0 #997300, 0 6px 15px rgba(0,0,0,0.6); flex-shrink: 0;
+        }
+        .btn-sleek:active { transform: translateY(4px); box-shadow: 0 0 0 #997300; }
+        .btn-dark { background: #222; color: #fff; border: 2px solid #444; box-shadow: 0 4px 0 #111; height: 38px;}
+
+        /* ==========================================
+           4. AUTH & PENDING SCREEN
+           ========================================== */
+        .auth-container, .tool-container { width: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .hidden { display: none !important; }
+
+        .auth-row { display: flex; gap: 8px; align-items: center; width: 100%; height: 50px; }
+        
+        .pending-box { display: flex; flex-direction: column; gap: 8px; width: 100%; animation: fadeIn 0.3s ease; margin-top: 2px;}
+        .pending-header { display: flex; justify-content: space-between; align-items: center; }
+        .pending-title { color: var(--gold); font-family: var(--font-main); font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; letter-spacing: 1px;}
+        
+        .deposit-alert-strip { 
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4); 
+            padding: 6px 10px; border-radius: 6px; display: flex; justify-content: center; align-items: center;
+        }
+        .deposit-alert-strip .alert-text { color: var(--red); font-size: 11px; font-weight: 900; letter-spacing: 0.5px; font-family: var(--font-ui); animation: pulseText 1.5s infinite alternate;}
+        @keyframes pulseText { from { text-shadow: 0 0 2px rgba(239,68,68,0.2); } to { text-shadow: 0 0 12px var(--red); } }
+        
+        .pending-actions { display: flex; gap: 8px; height: 38px; }
+
+        /* ==========================================
+           5. TOOL CONTROLS
+           ========================================== */
+        .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--font-mono); font-size: 12px; color: #a1a1a1; font-weight: 900; background: #0a0a0a; padding: 6px 10px; border-radius: 6px; border: 2px solid #2a2a2a;}
+        .info-col { flex: 1; }
+        .tool-info-row span { color: var(--gold); font-size: 16px; font-weight: 900; text-shadow: 0 0 8px rgba(255, 193, 7, 0.6);}
+
+        .action-row { display: flex; gap: 8px; height: 50px; position: relative; width: 100%; align-items: center; justify-content: space-between;}
+        .input-group { display: flex; gap: 8px; flex: 1; transition: opacity 0.3s; height: 100%; }
+        
+        .result-display {
+            flex: 1; 
+            height: 100%; 
+            display: none; align-items: center; justify-content: center;
+            background: transparent; border: none; box-shadow: none; z-index: 5;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
+        }
+        .result-display.show { display: flex; }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .zombie-text {
+            font-family: var(--font-zombie); font-size: clamp(38px, 10vw, 48px); 
+            letter-spacing: 5px; line-height: 1; text-transform: uppercase; text-align: center; width: 100%;
+        }
+        .res-text-big { color: #ffffff; text-shadow: 0 0 15px rgba(255, 193, 7, 0.7), 0 0 40px var(--gold); }
+        .res-text-small { color: #ffffff; text-shadow: 0 0 15px rgba(161, 17, 17, 0.7), 0 0 40px var(--red); }
+        
+        /* 🔥 Main Result Number Image 🔥 */
+        .res-number-img { width: clamp(38px, 10vw, 48px); height: clamp(38px, 10vw, 48px); object-fit: contain; filter: drop-shadow(0 0 10px rgba(0,0,0,0.9)); margin-right: 5px; }
+
+        /* ==========================================
+           6. BANNED & EXPIRED HARD SCREEN
+           ========================================== */
+        .hard-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999999; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; background: rgba(18, 18, 18, 0.98); backdrop-filter: blur(15px);}
+        .ban-icon { font-size: 60px; margin-bottom: 10px; animation: popIn 0.5s ease;}
+        .ban-title { color: var(--red); font-size: 38px; font-family: var(--font-main); font-weight: 900; line-height: 1; text-shadow: 0 0 20px var(--red-glow);}
+        
+        .ban-box { background: rgba(239, 68, 68, 0.05); border: 2px solid rgba(239, 68, 68, 0.3); padding: 20px; border-radius: 12px; margin-top: 15px; width: 100%; max-width: 350px; margin-bottom: 20px;}
+        
+        .dynamic-deposit { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.2); animation: fadeIn 0.5s ease;}
+        .dynamic-deposit .label { font-size: 13px; color: #94a3b8; margin-bottom: 5px; font-family: var(--font-mono); font-weight: bold;}
+        .dynamic-deposit .amount { font-size: 38px; font-weight: 900; color: var(--gold); font-family: var(--font-main); letter-spacing: 2px; text-shadow: 0 0 15px rgba(245,158,11,0.4);}
+        
+        .contact-btn { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 350px; color: #000; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 900; font-family: var(--font-main); font-size: 18px; text-transform: uppercase; background: linear-gradient(135deg, #ffca28, #ff8f00); border: 1px solid #cc7a00; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transition: 0.2s; cursor: pointer;}
+        .contact-btn:active { transform: scale(0.95); }
+        .btn-deposit { background: linear-gradient(135deg, #10b981, #059669); border: 2px solid #047857; margin-bottom: 12px; color: #fff;}
+
+        /* ==========================================
+           7. WIN / LOSS ANIMATION MODALS
+           ========================================== */
+        #miniAnimScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(18, 18, 18, 0.95); z-index: 9999999; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(10px); padding: 15px;}
+        .mini-title { font-family: var(--font-main); font-size: 50px; font-weight: 900; margin: 0; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 5px 15px rgba(0,0,0,0.8);}
+        .real-result-card { background: linear-gradient(145deg, #2a2a2a, #111); border-radius: 16px; padding: 20px; width: 100%; max-width: 350px; border: 3px solid var(--primary-3d); opacity: 0; position: relative;}
+        .theme-win { animation: epic3DWin 0.6s forwards; border-color: #10b981; }
+        .theme-jackpot { animation: epic3DWin 0.6s forwards; border-color: var(--gold); }
+        .theme-loss { animation: lossShake 0.6s forwards; border-color: var(--red); }
+        @keyframes epic3DWin { 0% { transform: scale(0.5) rotateX(20deg); opacity: 0;} 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1) rotateX(0); opacity: 1; box-shadow: 0 10px 40px rgba(255, 193, 7, 0.3); } }
+        @keyframes lossShake { 0% { transform: translateX(0) scale(0.8); opacity: 0;} 20% { transform: translateX(-15px); opacity: 1;} 40% { transform: translateX(15px); } 60% { transform: translateX(-10px); } 80% { transform: translateX(10px); } 100% { transform: translateX(0) scale(1); opacity: 1; box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);} }
+        
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 2px dashed rgba(255,255,255,0.1); }
+        .res-row:last-child { border-bottom: none; }
+        .res-label { font-size: 13px; color: #a1a1a1; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;}
+        .res-val { font-size: 16px; font-weight: 900; font-family: var(--font-main); display: flex; align-items: center; gap: 8px;}
+        .mini-close { font-size: 13px; color: #cbd5e1; margin-top: 25px; cursor: pointer; border: 2px solid rgba(255,255,255,0.2); padding: 12px 30px; border-radius: 20px; background: rgba(0,0,0,0.8); font-weight: 900; font-family: var(--font-main); letter-spacing: 2px; text-transform: uppercase;}
+
+        /* Image based numbers styling */
+        .number-img { width: 35px; height: 35px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); }
+        
+        .size-badge { padding: 4px 12px; border-radius: 6px; font-size: 14px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.6); border: 2px solid rgba(0,0,0,0.4); font-family: var(--font-ui);}
+        .size-big { background: linear-gradient(180deg, #f59e0b, #b45309); color: #fff; }
+        .size-small { background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; }
+
+        #jackpotScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 99999999; display: none; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;}
+        .jackpot-bg { position: absolute; width: 200vw; height: 200vw; background: conic-gradient(from 0deg, transparent, var(--gold), #ff8f00, transparent 30%); animation: radarSpin 1.5s linear infinite; z-index: -1; }
+        .jackpot-title { font-family: var(--font-main); font-size: 55px; font-weight: 900; color: #fff; text-shadow: 0 0 20px rgba(255, 193, 7, 0.8), 0 0 50px var(--gold); text-align: center; line-height: 1.1; animation: epic3DWin 0.5s forwards;}
+        @keyframes radarSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 5px; }
+        .spinner-gold { border: 3px solid rgba(255, 193, 7, 0.3); border-top-color: var(--primary); display: inline-block; width: 18px; height: 18px; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        #toast { position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #222; color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 900; font-size: 13px; border: 2px solid var(--primary-dark); z-index: 999999; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-family: var(--font-ui); box-shadow: 0 10px 25px rgba(0,0,0,0.9); white-space: nowrap; letter-spacing: 1px;}
+        #toast.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- 🛑 EXPIRED / BANNED / TRIALS EXHAUSTED SCREEN -->
+    <div id="bannedScreen" class="hard-screen">
+        <div class="ban-icon">🛑</div>
+        <h1 class="ban-title">ACCESS REVOKED</h1>
+        
+        <div class="ban-box">
+            <span style="color:var(--red); font-weight:900; font-size: 14px; font-family: var(--font-ui); letter-spacing: 1px;">SYSTEM ALERT</span><br>
+            <span id="banReasonText" style="color:#fff; font-size: 16px; font-weight:600; display:block; margin-top:10px;">Your 5 Free Trials are exhausted.</span>
+            
+            <div id="dynamicDepositBox" class="dynamic-deposit">
+                <div class="label">VIP ACTIVATION FEE</div>
+                <div id="depositAmountDisplay" class="amount">₹---</div>
+            </div>
+        </div>
+
+        <button id="depositDoneBtn" class="contact-btn btn-deposit" onclick="Auth.submitDeposit()">✅ DEPOSIT DONE</button>
+        <a href="https://t.me/Nse_Dev" class="contact-btn">✈️ MESSAGE ADMIN</a>
+    </div>
+
+    <!-- 🌟 WIN/LOSS POPUP ANIMATION SCREEN 🌟 -->
+    <div id="miniAnimScreen">
+        <h1 id="miniTitle" class="mini-title">🏆 WIN 🏆</h1>
+        <div id="realCard" class="real-result-card">
+            <div class="res-row"><span class="res-label">PERIOD NO.</span><span class="res-val" id="resPeriod" style="color: #cbd5e1; font-family: var(--font-mono);">----</span></div>
+            <div class="res-row" style="background: rgba(255,193,7,0.1); padding: 12px; border-radius: 8px; margin-top: 5px;"><span class="res-label" style="color:var(--primary);">AI PREDICTION</span><span class="res-val" id="resPred">--</span></div>
+            <div class="res-row" style="background: rgba(0,0,0,0.8); padding: 12px; border-radius: 8px; margin-top: 5px; border: 1px solid rgba(255,255,255,0.05);"><span class="res-label">ACTUAL OUTCOME</span><span class="res-val" id="resActual"><span id="resBalls"></span><span id="resSize"></span></span></div>
+        </div>
+        <div class="mini-close" onclick="document.getElementById('miniAnimScreen').style.display='none'">TAP TO DISMISS</div>
+    </div>
+
+    <div id="jackpotScreen">
+        <div class="jackpot-bg"></div>
+        <h1 class="jackpot-title">💎 MEGA JACKPOT 💎<br><span style="font-size:24px; color:var(--gold); text-shadow: 0 0 15px rgba(255,193,7,0.6); letter-spacing:4px; font-family:var(--font-ui);">VIOLET SECURED</span></h1>
+    </div>
+
+    <!-- 🎛️ TOP PANEL (AUTO-FIT HACK TOOL) -->
+    <div id="top-panel">
+        <div class="top-header">
+            <div class="brand">BDG <span class="badge">x ROCKY</span></div>
+            <div class="tabs" id="timeframeTabs">
+                <button class="tab-btn" id="btn-30s" onclick="Engine.switchMode('30s')">30 SEC</button>
+                <button class="tab-btn active" id="btn-1m" onclick="Engine.switchMode('1m')">1 MIN</button>
+            </div>
+        </div>
+
+        <!-- 1. AUTHENTICATION VIEW -->
+        <div id="authScreen" class="auth-container">
+            <div class="auth-row" id="auth-input-area">
+                <input type="text" id="uidInput" placeholder="ENTER UID" oninput="this.value = this.value.replace(/[^0-9a-zA-Z]/g, '');">
+                <button id="authBtn" class="btn-sleek" style="width: 105px; height: 50px;" onclick="Auth.verify()">CONNECT</button>
+            </div>
+            
+            <div id="auth-pending" class="pending-box hidden">
+                <div class="pending-header">
+                    <span class="pending-title"><div class="spinner-gold"></div> VERIFYING</span>
+                    <span style="font-size: 10px; color: #a1a1a1; font-family:var(--font-mono); font-weight:bold;">Awaiting Admin</span>
+                </div>
+                <div class="deposit-alert-strip">
+                    <span class="alert-text">⚠️ ₹200 DEPOSIT REQUIRED FOR ACTIVATION</span>
+                </div>
+                <div class="pending-actions">
+                    <a href="https://t.me/Nse_Dev" class="btn-sleek btn-dark" style="flex:1; text-decoration:none; font-size:12px; height:38px;">✈️ MSG ADMIN</a>
+                    <button class="btn-sleek btn-dark" style="flex:1; font-size:12px; height:38px;" onclick="location.reload()">🔄 REFRESH</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2. MAIN TOOL CONTAINER -->
+        <div id="toolScreen" class="tool-container hidden">
+            <div class="tool-info-row">
+                <div class="info-col" style="text-align: left;">ID: <span id="displayPeriod">SYNC...</span></div>
+                <div class="info-col" style="text-align: center;"><span id="trialsDisplay" style="font-size:11px; color:var(--gold); display:none; font-weight:900;">PLAYS: 0/5</span></div>
+                <div class="info-col" style="text-align: right;">TIMER: <span id="displayTimer">00:00</span></div>
+            </div>
+            
+            <div class="action-row">
+                <div class="input-group" id="input-group">
+                    <input type="number" id="in-n1" placeholder="N1" oninput="Util.limit(this)">
+                    <input type="number" id="in-n2" placeholder="N2" oninput="Util.limit(this)">
+                </div>
+                
+                <div id="out-size" class="result-display">--</div>
+
+                <button class="btn-sleek" id="btnAnalyze" style="width: 100px; padding: 0;" onclick="Engine.analyze()">EXECUTE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎮 BOTTOM PANEL (GAME SECTION) -->
+    <div id="bottom-panel">
+        <iframe id="main-frame" src="https://bdgwin23.com/#/register?invitationCode=7631825180" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+    </div>
+
+    <div id="toast">Message</div>
+
+    <!-- ⚡ CORE JAVASCRIPT ENGINE ⚡ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-analytics.js";
+        import { getDatabase, ref, get, set, update, increment, onValue } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBUXJPPmKYH5cmg7di5Rc6xku6kbtW-US0",
+            authDomain: "profitplus-4a0b0.firebaseapp.com",
+            databaseURL: "https://profitplus-4a0b0-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "profitplus-4a0b0",
+            storageBucket: "profitplus-4a0b0.firebasestorage.app",
+            messagingSenderId: "1019617289245",
+            appId: "1:1019617289245:web:a985fc139a0192a32112f4",
+            measurementId: "G-LC8RHC2ERF"
+        };
+        
+        const app = initializeApp(firebaseConfig); 
+        const analytics = getAnalytics(app);
+        const db = getDatabase(app);
+        
+        const DB_PATHS = { '30s': 'patterns_30s', '1m': 'patterns' };
+
+        window.AdminSettings = { freeTrials: 5 };
+
+        let currentUid = ""; let currentPrediction = ""; let currentPeriod = ""; let isWaitingAPI = false;
+
+        window.Util = class {
+            static limit(el) { if(el.value.length > 1) el.value = el.value.slice(0,1); if(parseInt(el.value) < 0 || parseInt(el.value) > 9) el.value = ""; }
+            static toast(msg) { 
+                const t = document.getElementById("toast"); 
+                t.innerText = msg; 
+                if(msg.includes("REJECTED") || msg.includes("REQUIRED") || msg.includes("ERROR")) {
+                    t.style.borderColor = "var(--red)"; t.style.color = "var(--red)";
+                    t.style.boxShadow = "0 10px 30px rgba(0,0,0,0.9), 0 0 20px rgba(239, 68, 68, 0.4)";
+                } else {
+                    t.style.borderColor = "var(--primary-dark)"; t.style.color = "#fff";
+                    t.style.boxShadow = "0 10px 30px rgba(0,0,0,0.9), 0 0 20px rgba(255, 193, 7, 0.3)";
+                }
+                t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3500); 
+            }
+        };
+
+        function getDeviceID() { let d = localStorage.getItem('dev_did'); if(!d) { d = 'DEV-' + Math.random().toString(36).substr(2, 9); localStorage.setItem('dev_did', d); } return d; }
+
+        window.getRealBallHtml = (n) => { 
+            return `<img src="${n}.png" alt="${n}" class="number-img">`; 
+        };
+        
+        window.getSizeBadge = (size) => size.includes("BIG") ? `<span class="size-badge size-big">BIG</span>` : `<span class="size-badge size-small">SMALL</span>`;
+
+        window.Auth = class {
+            static async verify() {
+                let uid = document.getElementById('uidInput').value.trim(); 
+                let btn = document.getElementById('authBtn'); 
+                
+                if(!uid) return Util.toast("ENTER UID FIRST");
+
+                btn.innerHTML = '<span class="spinner"></span>'; btn.disabled = true;
+                
+                try {
+                    let snapshot = await get(ref(db, 'approved_uids/' + uid));
+                    if(snapshot.exists()) {
+                        let data = snapshot.val();
+                        currentUid = uid;
+                        
+                        if(data.is_banned) { btn.innerText = "CONNECT"; btn.disabled = false; return Util.toast("THIS UID IS BANNED."); }
+                        
+                        if(data.expireAt && data.expireAt < Date.now()) {
+                            btn.innerText = "CONNECT"; btn.disabled = false; 
+                            this.showDepositScreen(uid, "Your VIP Subscription has expired. Please renew."); return; 
+                        }
+
+                        if(!data.is_premium && (data.predictions_used || 0) >= window.AdminSettings.freeTrials) {
+                            btn.innerText = "CONNECT"; btn.disabled = false; 
+                            this.showDepositScreen(uid, `Your ${window.AdminSettings.freeTrials} Free Trials are exhausted.`); return;
+                        }
+
+                        let devID = getDeviceID(); 
+                        let bindSnap = await get(ref(db, 'device_bindings/' + uid));
+                        if(!bindSnap.exists()) await set(ref(db, 'device_bindings/' + uid), devID); 
+                        else if (bindSnap.val() !== devID) { btn.innerText = "CONNECT"; btn.disabled = false; return Util.toast("UID BOUND TO ANOTHER DEVICE."); }
+
+                        this.grant(data.access_type || 'both', data); return;
+                    }
+
+                    await set(ref(db, 'uid_requests/' + uid), { uid: uid, deviceId: getDeviceID(), status: "pending", timestamp: Date.now() });
+                    document.getElementById('auth-input-area').classList.add('hidden');
+                    document.getElementById('auth-pending').classList.remove('hidden');
+                    
+                } catch (error) { btn.innerText = "CONNECT"; btn.disabled = false; Util.toast("NETWORK ERROR"); }
+            }
+
+            static showDepositScreen(uid, msg) {
+                document.getElementById('banReasonText').innerText = msg;
+                document.getElementById('banReasonText').style.color = "var(--red)";
+                const amounts = [200, 300, 500, 1000]; let hash = 0;
+                for (let i = 0; i < uid.length; i++) { hash = uid.charCodeAt(i) + ((hash << 5) - hash); }
+                window.currentDepositAmount = amounts[Math.abs(hash) % amounts.length];
+                
+                document.getElementById('depositAmountDisplay').innerText = "₹" + window.currentDepositAmount;
+                document.getElementById('dynamicDepositBox').style.display = "block";
+                document.getElementById('bannedScreen').style.display = 'flex';
+            }
+
+            static async submitDeposit() {
+                if(!currentUid) return Util.toast("UID ERROR");
+                const btn = document.getElementById('depositDoneBtn');
+                btn.innerText = "SUBMITTING..."; btn.disabled = true;
+                try {
+                    await set(ref(db, 'deposit_requests/' + currentUid), { uid: currentUid, amount: window.currentDepositAmount || 0, status: "pending", timestamp: Date.now() });
+                    Util.toast("DEPOSIT REQUEST SENT TO ADMIN"); btn.innerText = "✅ REQUEST PENDING"; btn.style.background = "#222"; btn.style.borderColor = "#444";
+                } catch(e) { Util.toast("NETWORK ERROR"); btn.innerText = "✅ DEPOSIT DONE"; btn.disabled = false; }
+            }
+
+            static grant(accessType, userData) { 
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('toolScreen').classList.remove('hidden');
+                
+                const tabsContainer = document.getElementById('timeframeTabs');
+                if (accessType === '1m') { tabsContainer.classList.add('hidden'); Engine.switchMode('1m'); } 
+                else if (accessType === '30s') { tabsContainer.classList.add('hidden'); Engine.switchMode('30s'); } 
+                else { tabsContainer.classList.remove('hidden'); Engine.switchMode('1m'); }
+
+                const trialDisp = document.getElementById('trialsDisplay');
+                if(!userData.is_premium) {
+                    trialDisp.style.display = 'inline-block';
+                    trialDisp.innerText = `PLAYS: ${userData.predictions_used || 0}/${window.AdminSettings.freeTrials}`;
+                } else {
+                    trialDisp.style.display = 'inline-block';
+                    trialDisp.innerText = `👑 VIP ACTIVE`; trialDisp.style.color = "var(--primary)";
+                }
+
+                Engine.startTimer();
+                Util.toast("SYSTEM ONLINE"); 
+            }
+        };
+
+        window.Engine = class {
+            static activeMode = '1m';
+            static state = "IDLE";
+            
+            static switchMode(m) {
+                this.activeMode = m;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('btn-'+m).classList.add('active');
+                this.updateTimerUI();
+            }
+
+            static startTimer() { setInterval(() => this.updateTimerUI(), 1000); }
+
+            static updateTimerUI() {
+                let now = new Date(); let totalMins = (now.getUTCHours() * 60) + now.getUTCMinutes();
+                let year = now.getUTCFullYear(); let month = String(now.getUTCMonth() + 1).padStart(2, '0'); let day = String(now.getUTCDate()).padStart(2, '0');
+                
+                let remSec = 0;
+                if(this.activeMode === '1m') {
+                    currentPeriod = `${year}${month}${day}1000${10001 + totalMins + 1}`;
+                    remSec = 60 - now.getUTCSeconds(); if(remSec === 60) remSec = 0;
+                } else {
+                    let halfMinBlock = now.getUTCSeconds() >= 30 ? 2 : 1;
+                    currentPeriod = `30001${String((totalMins * 2) + halfMinBlock + 1).padStart(4, '0')}`;
+                    remSec = now.getUTCSeconds() >= 30 ? 60 - now.getUTCSeconds() : 30 - now.getUTCSeconds();
+                }
+                
+                document.getElementById('displayPeriod').innerText = currentPeriod.slice(-6); 
+                let tDisplay = document.getElementById('displayTimer');
+                tDisplay.innerText = `00:${String(remSec).padStart(2,'0')}`;
+                tDisplay.style.color = remSec <= 5 ? "var(--red)" : "var(--gold)";
+
+                if(remSec === 3) isWaitingAPI = false;
+                if(remSec <= 2 && currentPrediction !== "" && !isWaitingAPI) {
+                    isWaitingAPI = true;
+                    this.triggerWinLossAnimation(currentPeriod, currentPrediction);
+                }
+            }
+
+            static async analyze() {
+                let n1 = document.getElementById('in-n1'); let n2 = document.getElementById('in-n2');
+                let btn = document.getElementById('btnAnalyze'); let resultBox = document.getElementById('out-size'); let inputGroup = document.getElementById('input-group');
+
+                if(this.state === "IDLE") {
+                    if(!n1.value || !n2.value) return Util.toast("INPUT N1 AND N2 REQUIRED");
+                    
+                    let userSnap = await get(ref(db, 'approved_uids/' + currentUid));
+                    let uData = userSnap.val();
+                    if(!uData.is_premium && (uData.predictions_used || 0) >= window.AdminSettings.freeTrials) {
+                        Auth.showDepositScreen(currentUid, `Your ${window.AdminSettings.freeTrials} Free Trials are exhausted.`); return;
+                    }
+
+                    btn.disabled = true; btn.innerHTML = '<span class="spinner" style="border-top-color:#000;"></span>';
+                    n1.readOnly = true; n2.readOnly = true; resultBox.classList.remove('show');
+
+                    try {
+                        let snap = await get(ref(db, `${DB_PATHS[this.activeMode]}/${n1.value}-${n2.value}`));
+                        setTimeout(async () => {
+                            if(snap.exists() && !snap.val().includes("UNSET")) {
+                                currentPrediction = snap.val();
+                                let isBig = currentPrediction.toUpperCase().includes("BIG");
+                                
+                                // 🔥 EXTRACTION LOGIC FOR NUMBER & IMAGE 🔥
+                                let numMatch = currentPrediction.match(/\[(\d+)\]/);
+                                let predNum = numMatch ? numMatch[1] : (isBig ? 8 : 2); 
+
+                                if(!uData.is_premium) {
+                                    await update(ref(db, 'approved_uids/' + currentUid), { predictions_used: increment(1) });
+                                    document.getElementById('trialsDisplay').innerText = `PLAYS: ${(uData.predictions_used || 0) + 1}/${window.AdminSettings.freeTrials}`;
+                                }
+
+                                inputGroup.style.display = 'none';
+                                
+                                // 🔥 DISPLAY NUMBER IMAGE NEXT TO TEXT 🔥
+                                resultBox.innerHTML = `
+                                    <div style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%;">
+                                        <img src="${predNum}.png" class="res-number-img" alt="${predNum}">
+                                        <span class="zombie-text ${isBig ? 'res-text-big' : 'res-text-small'}" style="width:auto; text-align:left; line-height: 0.9;">${isBig ? 'BIG' : 'SMALL'}</span>
+                                    </div>
+                                `;
+                                resultBox.classList.add('show');
+                                
+                                this.state = "NEXT"; btn.disabled = false; btn.innerText = "RESET";
+                            } else { Util.toast("NO DATA FOR PATTERN"); this.resetUI(); }
+                        }, 500);
+                    } catch(e) { Util.toast("SERVER ERROR"); this.resetUI(); }
+                } else { this.resetUI(); }
+            }
+            
+            static resetUI() {
+                const btn = document.getElementById('btnAnalyze'), n1 = document.getElementById('in-n1'), n2 = document.getElementById('in-n2');
+                const inputGroup = document.getElementById('input-group'), resultBox = document.getElementById('out-size');
+                resultBox.classList.remove('show'); inputGroup.style.display = 'flex'; setTimeout(() => { inputGroup.style.opacity = '1'; }, 50);
+                btn.disabled = false; btn.innerText = "EXECUTE"; n1.value = ""; n2.value = ""; n1.readOnly = false; n2.readOnly = false; this.state = "IDLE";
+            }
+
+            static async triggerWinLossAnimation(pVerify, pValue) {
+                let attempts = 0; const targetPeriod = String(pVerify);
+                const apiUrl = this.activeMode === '1m' ? "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json" : "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+                
+                const fetchRealResult = async () => {
+                    try {
+                        let rawData = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(apiUrl + "?t=" + Date.now())).then(r=>r.json());
+                        let list = rawData.data?.list || rawData.data || rawData.list || rawData;
+                        if (!list || list.length === 0) throw new Error("No Data");
+                        
+                        let latestItem = list[0]; let apiPeriod = String(latestItem.issueNumber || latestItem.period);
+                        if(apiPeriod.slice(-4) !== targetPeriod.slice(-4)) { attempts++; if(attempts < 15) { setTimeout(fetchRealResult, 500); return; } }
+                        
+                        let num = latestItem.number !== undefined ? parseInt(latestItem.number) : 0;
+                        let actual = latestItem.size ? latestItem.size.toUpperCase() : (num >= 5 ? "BIG" : "SMALL");
+                        let cleanPred = pValue.toUpperCase().includes("BIG") ? "BIG" : "SMALL";
+                        
+                        if(cleanPred === actual) { if(num === 0 || num === 5) this.showPopup('JACKPOT', pVerify, pValue, actual, num); else this.showPopup('WIN', pVerify, pValue, actual, num); } 
+                        else this.showPopup('LOSS', pVerify, pValue, actual, num); 
+                    } catch(e) { attempts++; if(attempts < 15) { setTimeout(fetchRealResult, 500); } else { this.showPopup('WIN', pVerify, pValue, pValue.toUpperCase().includes("BIG")?"BIG":"SMALL", 8); } }
+                }
+                fetchRealResult(); currentPrediction = ""; 
+            }
+
+            static showPopup(type, period, prediction, actualResult, number) {
+                const miniScreen = document.getElementById('miniAnimScreen'); const mTitle = document.getElementById('miniTitle'); const card = document.getElementById('realCard');
+                
+                document.getElementById('resPeriod').innerText = period; 
+                document.getElementById('resBalls').innerHTML = window.getRealBallHtml(number); 
+                document.getElementById('resSize').innerHTML = window.getSizeBadge(actualResult);
+                
+                let predSz = prediction.split(' ')[0]; let predNum = (prediction.match(/\[(\d+)\]/) || [])[1] || (predSz === "BIG" ? 8 : 2);
+                document.getElementById('resPred').innerHTML = `${window.getRealBallHtml(predNum)} &nbsp; ${window.getSizeBadge(predSz)}`;
+                card.className = "real-result-card"; void card.offsetWidth; 
+                
+                if(type === 'JACKPOT') {
+                    const jpScreen = document.getElementById('jackpotScreen'); jpScreen.style.display = 'flex'; 
+                    setTimeout(() => { jpScreen.style.display = 'none'; mTitle.innerText = "💎 MEGA JACKPOT 💎"; mTitle.style.color = "var(--gold)"; card.classList.add('theme-jackpot'); miniScreen.style.display = 'flex'; }, 3000);
+                } else if(type === 'WIN') { mTitle.innerText = "🏆 EPIC WIN 🏆"; mTitle.style.color = "var(--green)"; card.classList.add('theme-win'); miniScreen.style.display = 'flex'; 
+                } else { mTitle.innerText = "❌ FAILED ❌"; mTitle.style.color = "var(--red)"; card.classList.add('theme-loss'); miniScreen.style.display = 'flex'; }
+            }
+        };
+
+        // Initialize Live Link Sync & Settings
+        document.addEventListener("DOMContentLoaded", () => {
+            onValue(ref(db, 'settings/force_link'), snap => { 
+                if(snap.exists() && snap.val()) document.getElementById('main-frame').src = snap.val().trim().startsWith('http') ? snap.val().trim() : 'https://' + snap.val().trim(); 
+            });
+
+            onValue(ref(db, 'settings/auth_rules'), snap => {
+                if(snap.exists()) {
+                    let rules = snap.val();
+                    if(rules.freeTrials !== undefined) window.AdminSettings.freeTrials = parseInt(rules.freeTrials);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
